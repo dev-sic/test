@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="할 일과 메모를 한곳에서 관리하는 간단한 한국어 웹 앱" />
+  <title>할 일 &amp; 메모</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f6ef7'/%3E%3Cpath d='M18 33l8 8 20-22' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">✓</span>
+        <div>
+          <h1>할 일 &amp; 메모</h1>
+          <p class="brand-sub">오늘 할 일과 생각을 가볍게 정리하세요</p>
+        </div>
+      </div>
+      <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-label="다크 모드로 전환">
+        <span class="theme-icon" aria-hidden="true">🌙</span>
+      </button>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="주요 화면">
+      <button type="button" class="tab is-active" id="tabTodo" role="tab" aria-selected="true" aria-controls="panelTodo" data-tab="todo">할 일</button>
+      <button type="button" class="tab" id="tabMemo" role="tab" aria-selected="false" aria-controls="panelMemo" data-tab="memo">메모</button>
+    </nav>
+
+    <main>
+      <section class="panel is-active" id="panelTodo" role="tabpanel" aria-labelledby="tabTodo">
+        <form class="card composer" id="todoForm" autocomplete="off">
+          <label class="sr-only" for="todoTitle">할 일 내용</label>
+          <input id="todoTitle" name="title" type="text" maxlength="120" placeholder="새 할 일을 입력하세요" required />
+          <div class="composer-row">
+            <label class="field">
+              <span>우선순위</span>
+              <select id="todoPriority" name="priority">
+                <option value="high">높음</option>
+                <option value="medium" selected>보통</option>
+                <option value="low">낮음</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>마감일</span>
+              <input id="todoDue" name="due" type="date" />
+            </label>
+            <button type="submit" class="btn btn-primary">추가</button>
+          </div>
+        </form>
+
+        <div class="toolbar">
+          <div class="filters" role="group" aria-label="할 일 필터">
+            <button type="button" class="chip is-active" data-filter="all">전체</button>
+            <button type="button" class="chip" data-filter="active">진행 중</button>
+            <button type="button" class="chip" data-filter="done">완료</button>
+          </div>
+          <div class="toolbar-meta">
+            <span id="todoCount" class="muted"></span>
+            <button type="button" class="btn btn-ghost" id="clearCompleted">완료 항목 삭제</button>
+          </div>
+        </div>
+
+        <ul class="list" id="todoList" aria-live="polite"></ul>
+        <p class="empty" id="todoEmpty" hidden>표시할 할 일이 없습니다.</p>
+      </section>
+
+      <section class="panel" id="panelMemo" role="tabpanel" aria-labelledby="tabMemo" hidden>
+        <div class="card composer memo-search-card">
+          <label class="sr-only" for="memoSearch">메모 검색</label>
+          <input id="memoSearch" type="search" maxlength="80" placeholder="제목이나 내용으로 검색" />
+          <button type="button" class="btn btn-primary" id="newMemoBtn">새 메모</button>
+        </div>
+
+        <div class="memo-grid" id="memoGrid" aria-live="polite"></div>
+        <p class="empty" id="memoEmpty" hidden>표시할 메모가 없습니다.</p>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="memoModal" hidden>
+    <div class="modal card" role="dialog" aria-modal="true" aria-labelledby="memoModalTitle">
+      <div class="modal-head">
+        <h2 id="memoModalTitle">새 메모</h2>
+        <button type="button" class="icon-btn" id="closeMemoModal" aria-label="닫기">✕</button>
+      </div>
+      <form id="memoForm" autocomplete="off">
+        <input type="hidden" id="memoId" />
+        <label class="field">
+          <span>제목</span>
+          <input id="memoTitle" type="text" maxlength="80" placeholder="메모 제목" required />
+        </label>
+        <label class="field">
+          <span>내용</span>
+          <textarea id="memoBody" rows="7" maxlength="2000" placeholder="메모 내용을 적어 보세요"></textarea>
+        </label>
+        <fieldset class="color-field">
+          <legend>색상 태그</legend>
+          <div class="color-picks" id="memoColors"></div>
+        </fieldset>
+        <label class="check-row">
+          <input type="checkbox" id="memoPinned" />
+          <span>상단에 고정</span>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-danger" id="deleteMemoBtn" hidden>삭제</button>
+          <div class="modal-actions-right">
+            <button type="button" class="btn btn-ghost" id="cancelMemoBtn">취소</button>
+            <button type="submit" class="btn btn-primary">저장</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
